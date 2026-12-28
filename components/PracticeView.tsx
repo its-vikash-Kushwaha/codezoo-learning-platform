@@ -12,7 +12,6 @@ const LS_KEY = 'codezoo_ide_fs';
 interface LangConfig {
     name: string;
     compiler: string;
-    entryFile?: string;
     icon: string;
     color: string;
     defaultCode: string;
@@ -57,7 +56,7 @@ const LANG_MAP: Record<string, LangConfig> = {
         defaultCode: 'using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello, World!");\n    }\n}\n',
     },
     go: {
-        name: 'Go', compiler: 'go', entryFile: 'main.go', icon: 'fas fa-g',
+        name: 'Go', compiler: 'go', icon: 'fas fa-g',
         color: 'text-cyan-400', monoColor: '#22d3ee',
         defaultCode: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, World!")\n}\n',
     },
@@ -446,7 +445,7 @@ const PracticeView: React.FC<{ onOpenVisualCoding: () => void }> = ({ onOpenVisu
                     language: langCfg.compiler,
                     stdin: input || '',
                     files: [
-                        { name: langCfg.entryFile ?? activeFile.name, content: activeFile.content },
+                        { name: activeFile.name, content: activeFile.content },
                     ],
                 }),
             });

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scratch Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+    <script>
+        // Override window.top check before TurboWarp loads
+        // This makes TurboWarp think it's NOT in an iframe
+        Object.defineProperty(window, '__scratch_parent', { value: window });
+    </script>
+</head>
+
+<body>
+    <script>
+        // Open TurboWarp editor in a full-page window context
+        // We use document.write to create a clean context
+        const editorUrl = '/scratch/editor?fps=60&clones=Infinity&offscreen&size=480x360';
+
+        // Fetch the editor HTML and inject it directly (bypasses iframe detection)
+        fetch(editorUrl)
+            .then(r => r.text())
+            .then(html => {
+                // Remove any iframe detection scripts
+                const modified = html
+                    .replace(/window\s*!==?\s*window\.top/g, 'false')
+                    .replace(/window\.top\s*!==?\s*window/g, 'false')
+                    .replace(/window\.self\s*!==?\s*window\.top/g, 'false')
+                    .replace(/window\.top\s*!==?\s*window\.self/g, 'false')
+                    .replace(/parent\s*!==?\s*window/g, 'false')
+                    .replace(/window\s*!==?\s*parent/g, 'false');
+
+                document.open();
+                document.write(modified);
+                document.close();
+            })
+            .catch(err => {
+                document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:sans-serif;color:#666;"><h2>Loading Scratch Editor...</h2><p>Please make sure the Vite dev server is running.</p><p style="color:red;margin-top:10px;">' + err.message + '</p></div>';
+            });
+    </script>
+</body>
+
+</html>

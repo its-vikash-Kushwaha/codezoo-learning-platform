@@ -5,6 +5,8 @@ const session = require('express-session');
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const registerCourseRoutes = require('./courses');
+const registerAiRoutes = require('./ai');
+const registerCompilerRoutes = require('./compiler');
 
 const app = express();
 const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
@@ -21,6 +23,7 @@ app.use(session({
 }));
 app.use(passport.initialize());
 app.use(passport.session());
+registerCompilerRoutes(app);
 
 function formatUser(user) {
     return {
@@ -264,6 +267,7 @@ app.get('/api/leaderboard', async (_req, res) => {
 });
 
 registerCourseRoutes(app, db, clientUrl);
+registerAiRoutes(app, clientUrl);
 
 app.use((error, _req, res, next) => {
     if (res.headersSent) return next(error);

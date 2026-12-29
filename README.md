@@ -6,7 +6,7 @@ CodeZoo is a gamified platform for learning computer science and programming thr
 
 - frontend/ contains the React application, Vite configuration, UI components, and frontend dependencies.
 - backend/ contains the Express API, PostgreSQL connection, schema migrations, and backend dependencies.
-- ai/ is reserved for a future AI service.
+- ai/ contains Gemini explanation generation, called by the backend.
 - The root package.json provides commands for running the application from this folder.
 
 ## Local development with hosted PostgreSQL
@@ -33,6 +33,6 @@ Open [http://localhost:5173](http://localhost:5173) and create an account. The A
 UPDATE users SET is_admin = true WHERE username = 'your-registered-username';
 ```
 
-Google sign-in uses the optional `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` settings. For Gemini answer explanations, set `API_KEY` in the frontend folder's `.env.local`.
+Google sign-in uses the optional `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` settings. For Gemini answer explanations, set `GEMINI_API_KEY` in `backend/.env`. Optionally set `GEMINI_MODEL` to select a model. The backend calls `ai/gemini.js` through the authenticated explanation endpoint.
 
 The commands above run the web app locally and connect it to a hosted database.

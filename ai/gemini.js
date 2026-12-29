@@ -1,6 +1,6 @@
 async function getExplanationForAnswer(question, incorrectAnswer) {
     const apiKey = process.env.GEMINI_API_KEY;
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
     const response = await fetch(
         'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
         {
@@ -24,7 +24,11 @@ async function getExplanationForAnswer(question, incorrectAnswer) {
             })
         }
     );
-    if (!response.ok) throw new Error('Gemini request failed');
+    if (!response.ok) {
+        const error = new Error('Gemini request failed');
+        error.status = response.status;
+        throw error;
+    }
     const result = await response.json();
     const explanation = result.candidates?.[0]?.content?.parts
         ?.filter(part => !part.thought && typeof part.text === 'string')

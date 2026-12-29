@@ -35,7 +35,8 @@ module.exports = function registerAiRoutes(app, clientUrl) {
         try {
             const explanation = await getExplanationForAnswer(question, incorrectAnswer);
             res.json({ explanation });
-        } catch {
+        } catch (error) {
+            console.error('Gemini explanation failed:', error.status || error.name);
             res.status(502).json({ message: 'Could not get an AI explanation. Please try again.' });
         } finally {
             pendingUsers.delete(userId);

@@ -23,7 +23,7 @@ module.exports = function registerAiRoutes(app, clientUrl) {
             return res.status(400).json({ message: 'Please provide a valid question and selected answer.' });
         }
         const apiKey = process.env.GEMINI_API_KEY;
-        if (!apiKey || !/^AIza[A-Za-z0-9_-]{35}$/.test(apiKey)) {
+        if (!apiKey || !apiKey.trim()) {
             return res.status(503).json({ message: 'AI explanations are currently unavailable.' });
         }
 
